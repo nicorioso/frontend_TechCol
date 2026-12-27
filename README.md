@@ -62,7 +62,7 @@ La API que consume vive en un repositorio aparte: [Backend_TechCol](https://gith
 
 ## Arquitectura
 
-Las páginas y los componentes no llaman a la API directamente: usan servicios que comparten una instancia de Axios. Sus interceptores agregan el token y renuevan la sesión.
+Todas las llamadas a la API pasan por una instancia compartida de Axios, cuyos interceptores agregan el token y renuevan la sesión. La mayoría se agrupa en servicios; algunas consultas del panel de administración usan la instancia directamente.
 
 ```mermaid
 flowchart LR
@@ -72,6 +72,7 @@ flowchart LR
     H --> S[Servicios]
     C --> S
     S --> X[Axios e interceptores]
+    H --> X
     X --> B[API de TechCol]
     S --> N[Servicio de analítica]
     S --> E[Tasa de cambio]
